@@ -311,7 +311,8 @@ struct UpcCandProducerGlobalMuon {
         continue;
       }
       const auto& mcEvent = mcCollisions.iteratorAt(i);
-      const auto& bc = mcEvent.bc();
+      // the BCs bound to the process function are joined with BcSels, plain bc() would dereference into aod::BCs
+      const auto& bc = mcEvent.bc_as<BCsWithBcSels>();
       udMCCollisions(bc.globalBC(), mcEvent.generatorsID(), mcEvent.posX(), mcEvent.posY(), mcEvent.posZ(),
                      mcEvent.t(), mcEvent.weight(), mcEvent.impactParameter());
     }
